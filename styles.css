@@ -1694,10 +1694,11 @@ body.theme-dark .cornell-pinboard-item img[src*="doodle_"] {
    🚀 FIX: ROMPER LA CÁRCEL DEL LIVE PREVIEW (BLOQUE CERRADO)
    ====================================================== */
 
-/* 1. Rompemos las restricciones de la línea maestra y el bloque incrustado */
+/* 1. Rompemos las restricciones de la línea maestra y el bloque incrustado.
+   Clases en vez de `> div`: con :has(), un `div` genérico invalida el estilo de todos los div de la ventana. */
 .markdown-source-view.mod-cm6 .cm-line:has(.block-language-cornell),
 .markdown-source-view.mod-cm6 .cm-embed-block:has(.block-language-cornell),
-.markdown-source-view.mod-cm6 .cm-embed-block:has(.block-language-cornell) > div {
+.markdown-source-view.mod-cm6 .cm-embed-block:has(.block-language-cornell) > :is(.block-language-cornell, .markdown-rendered, .table-wrapper, .embed-actions) {
     contain: none ;
     overflow: visible ;
     clip-path: none ;
